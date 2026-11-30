@@ -1,0 +1,1464 @@
+/* ==========================================================================
+   MIND v26 — kepala KEMBALI SEPERTI AWAL (muka krem, otak, tutup kubah)
+   di atas HITAM; animasi v25 dipertahankan (zoom 2 tahap, ular/kabel ke
+   atas, 2 baris marquee), akhir: hold → kepala+ular abu-abu + marquee
+   berhenti → panel putih (samakan bg halaman terminal) tombol kuning.
+   ========================================================================== */
+.mind {
+  /* v39: 740vh → 770vh — zona cover (animasi JATUH halaman ini ke
+     belakang/ke bawah) dipanjangkan 120vh → 150vh; rentang drive tetap
+     520vh. Revisi user: "setelah animasi ular selesai jangan langsung ke
+     halaman selanjutnya walau di-scroll — buat agak tertahan dengan cara
+     animasi jatuh halaman tersebut kebawah/kebelakang dan halaman
+     selanjutnya diatas halaman tersebut". */
+  height: 770vh;
+  z-index: 1;
+  /* latar hitam — terlihat di belakang halaman yang sedang jatuh */
+  background: #121212;
+}
+.mind-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  /* v27: hitam SOLID (revisi: "background hitam solid") — v34: #0a0a0a
+     disatukan ke #121212 (sistem 2 warna putih/hitam) */
+  background: #121212;
+  will-change: transform;
+  /* v39: poros JATUH — halaman tersungkur ke belakang dari dada,
+     sementara halaman terminal naik menutup DI ATASNYA (lihat .term-cover) */
+  transform-origin: 50% 34%;
+}
+/* v27: halaman terminal menutup dari bawah DI ATAS halaman kepala —
+   ditarik naik 150vh agar masuk tepat saat zona JATUH dimulai (v39) */
+.term-cover {
+  position: relative;
+  z-index: 3;
+  margin-top: -150vh;
+}
+/* latar hitam solid — di-zoom perlahan oleh scroll (transform dari rAF) */
+.mind-bg {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background: #121212;
+  will-change: transform;
+}
+.mind-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+/* ---- 2 baris teks berjalan (di belakang svg; 1 ke kiri, 1 ke kanan) ----
+   v29: DIRAPIKAN (revisi "terlalu berantakan") — satu keluarga warna
+   (putih pudar), tepi kiri/kanan MEMUDAR (mask), pemisah titik kecil,
+   laju diperlambat.
+   v31 (revisi user: "buat lebih besar dan jarak tidak terlalu jauh
+   namun atur opasitasnya agar tidak berlebihan"): huruf DIBESARKAN
+   nyaring, kedua baris DIDEKATKAN ke tengah (tidak lagi menempel tepi
+   atas/bawah layar), dan opasitas DITURUNKAN agar teks besar itu
+   tetap terasa sebagai latar, tidak berlebihan. */
+.mind-mq {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.mq-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+/* v31: lebih DEKAT ke tengah — jarak atas-bawah tidak lagi terlalu jauh */
+.mq-row--a {
+  top: 24svh;
+}
+.mq-row--b {
+  bottom: 22svh;
+}
+.mq-track {
+  display: inline-flex;
+  align-items: center;
+  will-change: transform;
+  animation: mq-left 92s linear infinite;
+}
+.mq-track--rev {
+  animation: mq-right 108s linear infinite;
+}
+.mq-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(26px, 4vw, 52px);
+  padding-right: clamp(26px, 4vw, 52px);
+}
+/* v31: huruf DIBESARKAN + opasitas DITURUNKAN (0.5 → 0.28) supaya
+   teks besar tetap terasa sebagai latar, tidak berlebihan */
+.mq-w {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 66px);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 243, 238, 0.28);
+}
+.mq-row--b .mq-w {
+  color: rgba(245, 243, 238, 0.19);
+}
+.mq-star {
+  display: inline-flex;
+  flex: none;
+}
+.mq-star svg {
+  width: clamp(8px, 1vw, 12px);
+  height: auto;
+  fill: rgba(245, 243, 238, 0.17);
+  stroke: none;
+}
+.mq-row--b .mq-star svg {
+  fill: rgba(245, 243, 238, 0.11);
+}
+@keyframes mq-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes mq-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* ---- karakter v27: KEMBALI KE PALET AWAL (muka krem, otak merah muda,
+      tutup kubah krem bergaris) di atas latar hitam — v27: cincin kuning
+      berputar DIHAPUS (revisi) ---- */
+.mm-sparks path {
+  stroke: var(--c-yellow);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  animation: sparkpulse 2.4s var(--sd, 0s) ease-in-out infinite;
+}
+@keyframes sparkpulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.mm-body path:first-child {
+  fill: #ffffff;
+}
+.mm-collar {
+  fill: #e9e2d2;
+}
+.mm-neck {
+  fill: #ecdfc4;
+}
+.mm-chest-l1 {
+  font-family: var(--font-display);
+  font-size: 54px;
+  fill: var(--ink);
+  letter-spacing: 0.01em;
+}
+.mm-chest-l2 {
+  font-family: var(--font-display);
+  font-size: 66px;
+  fill: var(--ink);
+}
+.mm-chest-acc {
+  fill: var(--c-red);
+}
+.mm-ear {
+  fill: #f4ecdc;
+}
+.mm-ear-in {
+  fill: #e2d3b4;
+}
+.mm-face {
+  fill: #f4ecdc;
+}
+.mm-cavity {
+  fill: #241a10;
+}
+.mm-hole {
+  fill: #060402;
+}
+.mm-brain-blob {
+  fill: #e88fa8;
+}
+.mm-brain-fold {
+  fill: none;
+  stroke: #c86a86;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.mm-brow {
+  fill: none;
+  stroke: #2a241c;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+.mm-eye ellipse {
+  fill: #ffffff;
+  stroke: #2a241c;
+  stroke-width: 3;
+}
+.mm-pupil {
+  fill: #2a241c;
+}
+.mm-blush {
+  fill: rgba(255, 90, 95, 0.38);
+}
+.mm-mouth-smile {
+  fill: none;
+  stroke: #2a241c;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+.mm-mouth-o {
+  fill: #2a241c;
+}
+/* v28: .mm-x dihapus — tanda X di samping wajah tidak dipakai lagi */
+.mm-lid path {
+  fill: #f9f3e6;
+  stroke: #2a241c;
+  stroke-width: 3;
+}
+
+/* ---- label keahlian (chip) ---- */
+.mchip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  will-change: transform;
+  z-index: 5;
+}
+.mc-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--c, var(--white));
+  box-shadow: 0 10px 26px -8px rgba(66, 42, 6, 0.45);
+  transition: transform 0.25s var(--ease-out), background 0.25s;
+}
+/* v45 (revisi user: "logo asli") — ikon chip = LOGO RESMI teknologi
+   (warna brand flat, path SVG resmi). Hover: chip TETAP PUTIH supaya
+   logo berwarna selalu terbaca — hanya pop skala + miring. */
+.mchip:hover .mc-in {
+  transform: scale(1.16) rotate(-2deg);
+  background: #ffffff;
+}
+/* logo tunggal */
+.mc-logo {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  display: block;
+  opacity: 0;
+  transform: scale(0.3);
+}
+/* python sedikit lebih besar — dua ularnya lebih ramping dari ikon kotak */
+.mc-logo--py {
+  width: 15px;
+  height: 15px;
+}
+/* pasangan logo (HTML & CSS, PHP & Laravel, Git & GitHub) — dua logo
+   kecil berdampingan, rapat (bukan jarak antar-elemen chip 7px) */
+.mc-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.mc-pair .mc-logo {
+  width: 12.5px;
+  height: 12.5px;
+}
+/* muncul bersamaan dengan chip (is-in): pop kecil memutar — bukan
+   garis stroke lagi (logo berisi fill, bukan stroke) */
+.mchip.is-in .mc-logo {
+  animation: mclogopop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.mchip.is-in .mc-pair .mc-logo + .mc-logo {
+  animation-delay: 0.09s;
+}
+@keyframes mclogopop {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mc-logo {
+    opacity: 1;
+    transform: none;
+  }
+  .mchip.is-in .mc-logo {
+    animation: none;
+  }
+}
+
+/* ---- after-effect: panel terang + tombol kuning panah-bawah.
+      v26: background PUTIH = sama persis dengan halaman terminal
+      berikutnya (revisi "sesuaikan background dengan halaman selanjutnya") */
+.mind-exit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(150px, 24svh, 240px);
+  background: #ffffff;
+  border-top: 3px solid #121212;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(20px, 6vw, 72px);
+  transform: translateY(104%);
+  will-change: transform;
+  z-index: 8;
+}
+.mind-exit-btn {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--c-yellow);
+  border: 2.5px solid #121212;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 4px 5px 0 rgba(18, 18, 18, 0.8);
+  animation: mind-arrow 2.1s ease-in-out infinite;
+  transition: transform 0.2s var(--ease-out);
+}
+.mind-exit-btn svg {
+  width: 26px;
+  height: 26px;
+}
+.mind-exit-btn:hover {
+  transform: scale(1.08);
+}
+@keyframes mind-arrow {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.mind-exit-txt {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(18, 18, 18, 0.72);
+}
+@media (max-width: 620px) {
+  .mq-w {
+    font-size: clamp(24px, 7.4vw, 44px);
+    letter-spacing: 0.09em;
+  }
+  .mind-hint {
+    top: clamp(52px, 7vh, 76px);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  .mq-row--a {
+    top: 23svh;
+  }
+  .mq-row--b {
+    bottom: 21svh;
+  }
+  .mind-exit {
+    gap: 12px;
+  }
+  .mind-exit-txt {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mq-track,
+  .mind-exit-btn,
+  .mm-sparks path {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   TERMINAL
+   ========================================================================== */
+.termsec {
+  padding-bottom: clamp(64px, 9vh, 110px);
+}
+.terminal {
+  width: min(760px, calc(100% - clamp(32px, 8vw, 96px)));
+  margin: 0 auto;
+  background: #0b0b0b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 34px 80px -26px rgba(18, 18, 18, 0.5), 0 0 0 1.5px rgba(18, 18, 18, 0.9);
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  background: #161616;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.t-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3a3a3a;
+}
+.t-dot:nth-child(1) { background: var(--c-red); }
+.t-dot:nth-child(2) { background: var(--c-yellow); }
+.t-dot:nth-child(3) { background: var(--c-lime); }
+.t-title {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+}
+.terminal-body {
+  padding: 18px;
+  height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  color: #e8e8e8;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+.t-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: tin 0.4s ease both;
+}
+@keyframes tin {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.t-cmd .t-prompt {
+  color: var(--c-yellow);
+  font-weight: 700;
+}
+.t-ok {
+  color: var(--c-lime);
+}
+.t-hint {
+  color: #8f8f8f;
+  font-style: italic;
+}
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.terminal-input-row .t-prompt {
+  color: var(--c-yellow);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.terminal-input-row input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  caret-color: var(--c-lime);
+}
+.terminal-input-row input::placeholder {
+  color: #555;
+}
+.terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 18px 16px;
+}
+.t-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: all 0.22s;
+}
+.t-chip:hover {
+  border-color: var(--c-lime);
+  color: var(--c-lime);
+}
+.t-chip-egg {
+  color: var(--c-lime);
+  border-color: rgba(124, 255, 107, 0.45);
+}
+
+/* ==========================================================================
+   SNAKE GAME
+   ========================================================================== */
+.snake-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 18px;
+}
+.snake-card {
+  background: #0b0b0b;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.8);
+}
+.snake-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.snake-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  color: var(--white);
+}
+.snake-scores {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.snake-scorebox {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.snake-scorebox b {
+  color: var(--c-lime);
+}
+.snake-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.2s;
+}
+.snake-close:hover {
+  background: var(--c-red);
+  color: var(--white);
+  transform: rotate(90deg);
+}
+.snake-stage {
+  position: relative;
+}
+.snake-stage canvas {
+  display: block;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  touch-action: none;
+}
+.snake-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(5, 5, 5, 0.55);
+  border-radius: 12px;
+}
+.snake-msg p {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.snake-start {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--c-lime);
+  padding: 10px 26px;
+  border-radius: 999px;
+  transition: transform 0.2s;
+}
+.snake-start:hover {
+  transform: scale(1.06);
+}
+.snake-pad {
+  display: none;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(2, 52px);
+  gap: 6px;
+  margin: 12px auto 0;
+  width: max-content;
+}
+.pad-btn {
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.pad-btn:active {
+  background: var(--c-lime);
+  color: var(--ink);
+}
+.pad-up { grid-column: 2; grid-row: 1; }
+.pad-left { grid-column: 1; grid-row: 2; }
+.pad-down { grid-column: 2; grid-row: 2; }
+.pad-right { grid-column: 3; grid-row: 2; }
+.snake-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   BOOK
+   ========================================================================== */
+.booksec {
+  /* v44 revisi user ("jarak antara buku dengan next slide — terlalu
+     dekat"): 320vh → 360vh; buku selesai membuka lebih awal (lihat
+     pemetaan lf di BookSection.jsx) → sisa ±47vh scroll menikmati
+     spread akhir SEBELUM halaman kontak masuk */
+  height: 360vh;
+}
+.book-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 44px);
+  /* v44: padding bawah lega — buku menjauh dari tepi bawah panggungnya */
+  padding: clamp(70px, 10vh, 110px) 20px clamp(44px, 6.5vh, 72px);
+}
+.book-head {
+  text-align: center;
+}
+.book-hint {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.book-stage {
+  position: relative;
+  width: min(560px, 88vw);
+}
+.book-shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -26px;
+  height: 30px;
+  background: radial-gradient(50% 100% at 50% 50%, rgba(0, 0, 0, 0.55), transparent 72%);
+  border-radius: 50%;
+}
+.book-obj {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.42 / 1;
+  perspective: 1700px;
+}
+.book-half,
+.book-leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.book-leaf {
+  transform-origin: left center;
+  will-change: transform;
+  cursor: pointer;
+}
+.book-half-r {
+  z-index: 1;
+}
+
+/* halaman (paper) */
+.bp {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fbf7ee;
+  border-radius: 4px 14px 14px 4px;
+  box-shadow: inset 6px 0 14px -8px rgba(18, 18, 18, 0.25);
+  overflow: hidden;
+}
+.bp-front {
+  transform: rotateY(0deg);
+}
+.bp-back {
+  transform: rotateY(180deg);
+  border-radius: 14px 4px 4px 14px;
+  box-shadow: inset -6px 0 14px -8px rgba(18, 18, 18, 0.25);
+}
+.bp-inner {
+  height: 100%;
+  padding: clamp(14px, 3vw, 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.bp-num {
+  font-family: var(--font-doto);
+  font-weight: 900;
+  font-size: clamp(13px, 2vw, 18px);
+  color: rgba(18, 18, 18, 0.35);
+}
+.bp-inner h4 {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.6vw, 27px);
+  line-height: 1.04;
+  text-transform: lowercase;
+}
+.bp-inner p {
+  font-size: clamp(11px, 1.4vw, 13.5px);
+  line-height: 1.55;
+  color: rgba(18, 18, 18, 0.75);
+}
+.bp-hint {
+  font-family: var(--font-hand);
+  font-size: clamp(14px, 1.8vw, 19px);
+  color: var(--c-red);
+  transform: rotate(-2deg);
+}
+.bp-doodle {
+  color: var(--c-blue);
+  margin-top: 4px;
+}
+
+/* v39 — buku = HALAMAN HIGHLIGHT; revisi: "foto tidak sesuai — sesuaikan
+   agar PAS serta bisa di CLICK untuk MEMPERBESAR":
+   foto kini rasio TETAP (±1.16:1) + object-fit cover mengarah ke wajah —
+   potongan selalu pas; tombol foto → lightbox (lihat .bp-lightbox);
+   hitam-putih default, disorot/tap → berwarna (foto "hidup");
+   zoom ken-burns digerakkan rAF dari progres scroll (bukan timer) */
+.bp-photobtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+  margin: 2px 0 4px;
+}
+.bp-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.16 / 1;
+  border: 2px solid #231303;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbf7ee;
+  will-change: transform;
+}
+.bp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: grayscale(1) contrast(1.07);
+  transition: filter 0.45s ease;
+}
+.bp-photobtn:hover .bp-photo img,
+.bp-photobtn:focus-visible .bp-photo img {
+  filter: grayscale(0) contrast(1);
+}
+/* tanda kecil "perbesar" — muncul saat disorot (selalu tampak di layar sentuh) */
+.bp-zoomtag {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #121212;
+  color: #fbf7ee;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s, transform 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.bp-zoomtag svg {
+  width: 11px;
+  height: 11px;
+}
+.bp-photobtn:hover .bp-zoomtag,
+.bp-photobtn:focus-visible .bp-zoomtag {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (hover: none) {
+  .bp-zoomtag {
+    opacity: 0.92;
+    transform: none;
+  }
+}
+
+/* ---- v39: LIGHTBOX — foto buku diperbesar ------------------------------
+   klik foto → tampil besar penuh warna; klik latar/Esc menutup;
+   ←/→ berpindah halaman; lenis dikunci selama terbuka. Hitam pekat +
+   kertas krem — tetap ketat dua warna. */
+.bp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.6svh, 26px);
+  padding: clamp(16px, 4svh, 40px);
+  background: rgba(10, 10, 10, 0.97);
+}
+.bp-lb-card {
+  display: flex;
+  flex-direction: column;
+  max-width: min(92vw, 640px);
+  max-height: 82svh;
+  background: #fbf7ee;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0;
+  will-change: transform;
+}
+.bp-lb-imgwrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fbf7ee;
+}
+.bp-lb-imgwrap img {
+  display: block;
+  width: 100%;
+  max-height: 58svh;
+  object-fit: contain;
+}
+.bp-lb-cap {
+  padding: clamp(12px, 2.4svh, 20px) clamp(14px, 3vw, 24px);
+  color: var(--ink);
+}
+.bp-lb-num {
+  display: block;
+  font-family: var(--font-doto);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(18, 18, 18, 0.4);
+  margin-bottom: 4px;
+}
+.bp-lb-cap strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 3vw, 27px);
+  line-height: 1.05;
+  text-transform: lowercase;
+}
+.bp-lb-cap p {
+  margin-top: 6px;
+  font-size: clamp(11.5px, 1.4vw, 13.5px);
+  line-height: 1.55;
+  color: rgba(18, 18, 18, 0.75);
+}
+.bp-lb-close {
+  position: absolute;
+  top: clamp(14px, 3svh, 26px);
+  right: clamp(14px, 3svh, 26px);
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 6svh, 52px);
+  aspect-ratio: 1;
+  border: 2px solid #f5f3ee;
+  border-radius: 50%;
+  background: transparent;
+  color: #f5f3ee;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.35s var(--ease-out);
+}
+.bp-lb-close svg {
+  width: 42%;
+  height: auto;
+}
+.bp-lb-close:hover {
+  background: #f5f3ee;
+  color: #121212;
+  transform: rotate(90deg);
+}
+.bp-lb-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+}
+.bp-lb-nav button {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 5.6svh, 48px);
+  aspect-ratio: 1;
+  border: 2px solid rgba(245, 243, 238, 0.85);
+  border-radius: 50%;
+  background: transparent;
+  color: #f5f3ee;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.bp-lb-nav button svg {
+  width: 44%;
+  height: auto;
+}
+.bp-lb-nav button:hover {
+  background: #f5f3ee;
+  border-color: #f5f3ee;
+  color: #121212;
+}
+.bp-lb-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: rgba(245, 243, 238, 0.75);
+}
+/* buku ikut membesar saat membuka (translateX + scale dari rAF) */
+.book-obj {
+  will-change: transform;
+}
+
+/* sampul — tertutup, judul jelas */
+.bp-cover {
+  background: #f5ebcf;
+  border: 2px solid #231303;
+  box-shadow: inset 0 0 0 6px #f5ebcf, inset 0 0 0 8px rgba(35, 19, 3, 0.35);
+}
+.bp-cover .bp-inner {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.bp-face {
+  width: clamp(64px, 11vw, 100px);
+}
+.bp-cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4.2vw, 42px) !important;
+  line-height: 0.95;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+.bp-vol {
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 1.2vw, 11px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(35, 19, 3, 0.6);
+}
+.bp-inside {
+  background: #efe6cc;
+}
+.bp-quote {
+  font-family: var(--font-hand);
+  font-size: clamp(19px, 2.6vw, 27px);
+  line-height: 1.2;
+  text-align: center;
+  color: rgba(35, 19, 3, 0.85);
+}
+.book-dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 6px;
+}
+.book-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  transition: all 0.3s;
+}
+.book-dots i.is-on {
+  background: var(--c-yellow);
+  border-color: var(--c-yellow);
+  transform: scale(1.15);
+}
+
+/* v39: buku di layar kecil — foto tetap PAS: rasio disesuaikan +
+   padding/jarak dirapatkan supaya foto tetap besar */
+@media (max-width: 620px) {
+  .bp-inner {
+    padding: 12px;
+    gap: 7px;
+  }
+  .bp-inner h4 {
+    font-size: clamp(14px, 3.8vw, 17px);
+  }
+  .bp-inner p {
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .bp-photo {
+    aspect-ratio: 1.28 / 1;
+    border-width: 1.5px;
+  }
+  .bp-zoomtag {
+    padding: 3px 7px;
+    font-size: 8px;
+  }
+  .bp-lb-imgwrap img {
+    max-height: 52svh;
+  }
+}
+
+/* ==========================================================================
+   ABOUT + SIM (v22) — pernyataan besar gaya banner referensi:
+   tipografi campuran (Archivo Black × Playfair italic) + garis bawah
+   bergelombang merah di bawah frasa kunci. SIM di sisi kanan.
+   ========================================================================== */
+.about {
+  /* v22: section selebar penuh; lebar konten dibatasi .about-wrap */
+  /* v26: jarak dari garis pembatas atas DIPERBESAR (revisi: "beri jarak
+     antara tulisan serta sim dengan garis atas") */
+  padding: clamp(44px, 6.5vh, 88px) clamp(20px, 5vw, 72px)
+    /* v42 (revisi user: "pada halaman about berikan jarak dengan halaman
+       selanjutnya karena terlalu dekat"): padding bawah DIPERBESAR besar —
+       SIM + catatan kini berdiri jauh dari tirai "03 / selected work"
+       (terverifikasi ±240px @1366×800, ±30% tinggi layar) */
+    clamp(190px, 30vh, 360px);
+}
+.about-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(30px, 5vw, 70px);
+  /* v26: jarak tulisan+SIM dari garis atas (wavediv) DIPERBESAR */
+  margin-top: clamp(64px, 10vh, 122px);
+  align-items: start;
+}
+
+/* --- pernyataan: "I am an IT student, a network tinkerer and a
+       cloud doodler with 18 years of experience." --- */
+.about-line {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 3.7vw, 54px);
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+}
+.au-p {
+  display: inline;
+}
+/* --- v26: highlight persegi panjang MENCOLOK di belakang frasa kunci
+       (pengganti garis bawah; rect menyebar dari kiri via KeyHL) --- */
+.au-hl {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.02em 0.16em 0.05em;
+  white-space: nowrap;
+}
+.au-serif .au-hl {
+  white-space: normal;
+}
+.au-hl-bg {
+  position: absolute;
+  inset: 0.04em -0.08em 0.02em;
+  background: var(--hl, var(--c-red));
+  border-radius: 3px;
+  transform-origin: 0 50%;
+  will-change: transform;
+  box-shadow: 4px 4px 0 rgba(18, 18, 18, 0.9);
+}
+.au-hl-txt {
+  position: relative;
+  z-index: 1;
+}
+/* frasa serif italic — kontras tipografi ala referensi */
+.au-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.04em;
+  letter-spacing: 0.005em;
+}
+/* gelombang kecil di bawah pernyataan */
+.au-wave {
+  display: block;
+  width: clamp(150px, 22vw, 260px);
+  height: auto;
+  margin-top: clamp(14px, 2.4vh, 26px);
+}
+
+/* ---- dekorasi dunia bawah laut (v23) — semua animasi transform/opacity ---- */
+.au-sea {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.about-wrap {
+  position: relative;
+  z-index: 1;
+}
+/* gelembung naik perlahan + bergoyang */
+.au-bub {
+  position: absolute;
+  bottom: -6%;
+  border-radius: 50%;
+  border: 2.5px solid rgba(30, 69, 252, 0.35);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), rgba(30, 69, 252, 0.08) 62%);
+  animation: au-rise linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes au-rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-46svh) translateX(14px) scale(1);
+  }
+  100% {
+    transform: translateY(-96svh) translateX(-10px) scale(1.05);
+    opacity: 0;
+  }
+}
+/* bintang laut — berputar pelan di kiri bawah */
+.au-star {
+  position: absolute;
+  left: clamp(4px, 5vw, 90px);
+  bottom: 16%;
+  width: clamp(38px, 5.5vw, 64px);
+  animation: au-star 7s ease-in-out infinite;
+  filter: drop-shadow(0 10px 14px rgba(249, 115, 22, 0.25));
+}
+@keyframes au-star {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-14px); }
+}
+@media (max-width: 860px) {
+  .au-star {
+    bottom: 6%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .au-bub,
+  .au-star {
+    animation: none !important;
+  }
+}
+
+.about-idwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 4vh, 44px);
+}
+
+/* --- SIM BIKINI BOTTOM (v27: kartu DIPERKECIL — revisi "sedikit lebih
+       kecil karena terlalu besar") --- */
+.sim-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(430px, 100%);
+}
+.sim-card {
+  position: relative;
+  width: 100%;
+  /* v34: putih murni (dulu #fdfcf8) */
+  background: #ffffff;
+  border: 1.5px solid #cfcaba;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 34px 64px -34px rgba(23, 24, 28, 0.5);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #14120e;
+  padding: 0 22px 14px;
+}
+/* v26: pita strip oranye-kuning diagonal di atas kartu — seperti gambar */
+.sim-band {
+  display: flex;
+  height: 16px;
+  margin: 0 -22px 10px;
+  overflow: hidden;
+}
+.sim-band i {
+  flex: 1;
+  background: repeating-linear-gradient(
+    -64deg,
+    #f0a028 0 9px,
+    #f6c453 9px 18px
+  );
+  border-right: 1.5px solid rgba(120, 72, 12, 0.35);
+}
+.sim-band i:last-child {
+  border-right: none;
+}
+
+.sim-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px 12px;
+  border-bottom: 1.5px solid rgba(20, 18, 14, 0.16);
+}
+.sim-head-l {
+  min-width: 0;
+}
+.sim-title-top {
+  font-size: clamp(17px, 1.9vw, 21px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sim-title-sub {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(8.5px, 1.1vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: rgba(20, 18, 14, 0.62);
+}
+.sim-class {
+  flex: none;
+  margin-top: 2px;
+  font-size: clamp(9.5px, 1.2vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  border: 1.5px solid #14120e;
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+
+.sim-main {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 15px;
+  margin-top: 4px;
+  align-items: stretch;
+}
+/* kolom kiri: foto + tanda tangan di bawahnya (seperti gambar) */
+.sim-photo-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.sim-photo {
+  width: 100%;
+  border: 3px solid #1c2e8f;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e8eefc;
+}
+.sim-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.sim-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px 0;
+}
+/* alamat + kota — dua baris kecil di bawah nama (seperti gambar) */
+.sim-addr {
+  margin-top: 5px;
+  font-size: clamp(9.5px, 1.25vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(20, 18, 14, 0.78);
+}
+.sim-name {
+  font-size: clamp(13.5px, 1.7vw, 17px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.12;
+}
+.sim-city {
+  margin-top: 2px;
+  font-size: clamp(9.5px, 1.25vw, 11.5px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: rgba(20, 18, 14, 0.78);
+}
+/* baris field gaya lisensi: label kecil pudar + nilai tebal */
+.sim-frow {
+  display: flex;
+  gap: 15px;
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1.5px solid rgba(20, 18, 14, 0.14);
+  font-size: clamp(8.5px, 1.1vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sim-frow b {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(20, 18, 14, 0.5);
+  margin-right: 3px;
+}
+.sim-frow--strong {
+  color: #1b7d3a;
+}
+.sim-frow--strong span:first-child {
+  color: #c62828;
+}
+
+/* baris bawah: barcode + kontak */
+.sim-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 11px;
+  border-top: 1.5px dashed rgba(20, 18, 14, 0.28);
+}
+.sim-code {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 20px;
+  flex: none;
+}
+.sim-code i {
+  display: block;
+  width: 2.5px;
+  background: #14120e;
+  border-radius: 1px;
+}
+.sim-code i:nth-child(4n + 1) { width: 1.5px; }
+.sim-code i:nth-child(4n + 2) { width: 4px; }
+.sim-code i:nth-child(4n + 3) { width: 2px; }
+.sim-code i:nth-child(4n) { width: 3.5px; }
+.sim-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(8.5px, 1.1vw, 10.5px);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sim-contact-row {
+  display: block;
+}
+.sim-contacts b {
+  color: rgba(20, 18, 14, 0.55);
+  font-weight: 700;
+  margin-right: 2px;
+}
+.sim-cgap {
+  display: inline-block;
+  width: 10px;
+}
+.sim-sign {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(0.95rem, 1.7vw, 1.2rem);
+  line-height: 1;
+  color: #2c2a86;
+  rotate: -2.5deg;
+  white-space: nowrap;
+  text-align: center;
+}
+.sim-shell {
+  position: absolute;
+  right: -22px;
+  top: 40%;
+  opacity: 0.08;
+  pointer-events: none;
+  transform: rotate(-14deg);
+}
+.sim-note {
+  margin-top: 14px;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  color: rgba(18, 18, 18, 0.65);
+  text-align: center;
+  rotate: -1.4deg;
+}

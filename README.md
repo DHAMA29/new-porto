@@ -1,7 +1,75 @@
-# DHAMA — Interactive Portfolio (v45)
+# DHAMA — Interactive Portfolio (v47)
 
 Portofolio interaktif milik **Dhama Shidqi Putra** (DHAMA29).
-React 18 + Vite 5 + Framer Motion + Lenis + three.js (lazy).
+React 18 + Vite 5 + Framer Motion + Lenis + three.js (lazy) +
+React Three Fiber/drei/zustand (hanya di chunk kantor 3D).
+
+## Perubahan v47 (revisi user: "super ringan, jangan pangkas apapun —
+optimalkan teknologinya" + "3d kantor ai buat lebih ringan namun jangan
+blur, buat lebih jernih dan smooth")
+
+1. **SUPER RINGAN, FITUR UTUH** — mesin build dioptimalkan, nol elemen
+   /animasi/halaman dipangkas:
+   - **Minify terser** (2 pass) + `drop_console`/`drop_debugger` — semua
+     log debug tidak ikut ke produksi; JS ±5% lebih kecil.
+   - **Vendor chunk** `react-vendor` / `motion-vendor` / `lenis-vendor` —
+     pustaka dipisah dari kode app agar cache browser jangka panjang
+     (revisi app tidak menggugurkan cache pustaka) + unduhan paralel.
+   - **Foto tetap JPG asli** (kenangan×3 + sim — sudah terkompresi
+     optimal sejak v39): kompatibel 100% dengan repo & build Vercel.
+   - Arsitektur lazy tetap: bundel utama bebas three.js; dunia kantor,
+     Walker3D, SnakeGame & WorkDetail tetap chunk on-demand.
+2. **KANTOR AI 3D: LEBIH RINGAN + LEBIH JERNIH, NOL BLUR** —
+   - **Bayangan PCF** (`shadows="percentage"`) menggantikan PCFSoft:
+     tepi bayangan lebih tajam dan lebih murah di GPU, plus
+     `shadow-normalBias` pembersih artefak.
+   - **Anisotropy 8 untuk SEMUA tekstur prosedural** (poster, label
+     nama, bubble, zzz, steam — sebelumnya 1.0): permukaan terlihat
+     TAJAM saat kamera sudut/miring — lawan dari blur.
+   - **GL `stencil:false` & `alpha:false`** — buffer GPU lebih hemat;
+     antialias penuh tetap ON + DPR adaptif bias-sharp (sampai 2.0)
+     dari v46 tetap dipertahankan.
+   - Simulasi, karakter, lampu, siang/malam, kamera — semua utuh.
+
+## Perubahan v46 (revisi user: "masukkan 3d ini ketika klik see me now")
+
+1. **SEE ME NOW → KANTOR AI 3D** — tombol kubus di peta akhir (yang sejak
+   v41 hanya menampilkan catatan "3d office — sedang dibangun") kini
+   BENAR-BENAR membuka **kantor AI 3D** (kantor-ai-3d v9) sebagai overlay
+   layar penuh:
+   - **Dunia**: kantor isometrik open-office — meja rapat bulat + TV
+     presentasi berjalan, pasangan meja kerja ber-PC, kantor privat
+     dhama, sudut PS5 + beanbag, pantry espresso, lounge sofa, ruang
+     server, papan nama & poster.
+   - **Penghuni hidup**: tim AI **dhama** (manager), **claude**,
+     **z.ai**, **chatgpt** — berjalan, bekerja, rapat, mempresentasikan,
+     ngopi, main PS5, mengelus kucing; plus **robot OB** pembersih
+     ruangan & kucing kantor **mochi**.
+   - **Kamera**: preset (kantor/rapat/dhama/ps5/server/atas), intro
+     sinematik, tween easeInOutQuint, ikuti karakter/robot/kucing,
+     OrbitControls penuh (drag/zoom/pan/putar otomatis), klik karakter
+     untuk fokus.
+   - **Siang/malam**: mode auto mengikuti jam dunia nyata — lampu hangat
+     menyala otomatis saat malam (atau paksa siang/malam).
+   - **HUD**: digayakan portfolio — font mono, panel gelap solid TANPA
+     backdrop-blur, aksen kuning #ffd400: header + jam dinding + LIVE,
+     panel Tim AI (klik = fokus kamera), feed Aktivitas, toolbar preset &
+     lampu, hint kontrol, tombol **TUTUP/Esc** kembali ke portfolio;
+     mobile: panel bawah (sheet).
+2. **PORT TEKNIK** — kode v9 (Next.js 16/React 19/TSX) diport ke
+   portfolio (React 18/Vite): file dunia di `src/office/`
+   (`OfficeScene`, `Room`, `Furniture`, `Character`, `Cat`, `Robot`,
+   `Director`, `sim`, `textures`, `night`, `presentation`, `ps5`,
+   `click`, `store`, `constants`) — verbatim (Vite mengompilasi .ts/.tsx
+   langsung), hanya path alias Next.js diganti relatif; R3F v9 → **v8**
+   (React 18) + drei v9 + zustand v4. Panel API key & gerbang sandi
+   manager v9 tidak disertakan (butuh server Next.js, tak terpakai di
+   situs statis). Klik dhama kini hanya memfokuskan kamera.
+3. **PERF** — seluruh dunia 3D di-load **LAZY** (`OfficeOverlay` →
+   `office/OfficeExperience` → `OfficeScene`): bundel utama TIDAK
+   bertambah (CSS utama bahkan tak berubah hash); chunk terpisah:
+   OfficeScene ±256KB + three module terpisah. Scroll portfolio
+   dikunci selama overlay terbuka, dipulihkan saat ditutup.
 
 ## Perubahan v45 (3 revisi user)
 
@@ -172,7 +240,7 @@ React 18 + Vite 5 + Framer Motion + Lenis + three.js (lazy).
    melintasi p≥0.72, gulir **DITAHAN 1.25 DETIK** (lenis.stop → timeout →
    lenis.start). Sekali per lintasan; re-arm bila menggulir balik (p<0.62);
    scene TETAP HIDUP selama tertahan (ular bergoyang + marquee). Terverifikasi
-   play­wright: **plato beku 1291ms** lalu bebas melewati gerbang; timer
+   play-wright: **plato beku 1291ms** lalu bebas melewati gerbang; timer
    dibersihkan saat unmount (tidak bisa nyangkut).
 4. **HALAMAN KONTAK LEBIH BESAR + BUG TINDIHAN DIPERBAIKI DARI AKARNYA**
    (revisi: "sudah sempurna namun buat lebih besar dan perbaiki bug teks
@@ -713,7 +781,19 @@ npm run build    # dist/
 npm run preview  # http://localhost:4173
 ```
 
+## Menjalankan lokal
+
+```bash
+npm install
+npm run dev
+```
+
 ## Deploy (Vercel)
 
-Zip berisi `dist/` hasil build + `vercel.json` (framework: vite).
-Import ke Vercel → deploy. Untuk build ulang: `npm run build`.
+Repo ini siap deploy langsung di Vercel — framework **Vite** terdeteksi
+otomatis, konfigurasi ada di `vercel.json` (install memakai `npm ci`,
+build `npm run build`, output `dist/`).
+
+1. Buka <https://vercel.com/new>
+2. Import repo **DHAMA29/new-porto**
+3. Klik **Deploy** — tanpa perlu ubah pengaturan apa pun

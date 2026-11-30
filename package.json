@@ -1,8 +1,8 @@
 {
   "name": "portfolio-dhama29",
   "private": true,
-  "version": "45.0.0",
-  "description": "Dhama Shidqi Putra — interactive portfolio. v45: kontak dibuka pertanyaan 'want to collaborate?' (fig.01 & gulir pelan dihapus), kotak sketsa lebih besar (120svh), animasi sketsa lebih smooth & lama (660svh, pegas lembut, goresan ber-ease-out), chip skill MIND memakai LOGO RESMI bahasa/teknologi (Python dua-warna, Dart, JS, Flutter, HTML/CSS, PHP/Laravel, Git/GitHub, MikroTik). Latar tetap ketat putih/hitam",
+  "version": "47.0.0",
+  "description": "Dhama Shidqi Putra — interactive portfolio. v47: super ringan tanpa memangkas fitur — minify terser+drop console, vendor chunk react/motion/lenis untuk cache, kantor 3D lebih jernih & smooth (bayangan PCF tajam, anisotropy 8 semua tekstur, GL stencil/alpha off, shadow normalBias) tanpa blur. v46: tombol SEE ME NOW membuka KANTOR AI 3D (kantor-ai-3d v9 diport: tim AI dhama/claude/z.ai/chatgpt hidup, robot OB, kucing mochi, PS5, ruang server, rapat TV, siang/malam) sebagai overlay layar penuh lazy-load; HUD digayakan portfolio (mono, tanpa blur, aksen kuning). v45: kontak dibuka pertanyaan 'want to collaborate?', kotak sketsa 120svh, animasi sketsa 660svh lebih smooth, chip skill MIND logo resmi (Python dua-warna dkk.). Latar tetap ketat putih/hitam",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,15 +10,19 @@
     "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
     "framer-motion": "^11.11.17",
     "lenis": "^1.1.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "three": "^0.169.0"
+    "three": "^0.169.0",
+    "zustand": "^4.5.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
+    "terser": "^5.51.4",
+    "vite": "^8.4.0"
   },
   "allowScripts": {
     "esbuild@0.21.5": true

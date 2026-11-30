@@ -1,0 +1,1398 @@
+/* v32: layar sempit — kartu SIM tak boleh memaksa lebar dokumen
+   (bug scroll horizontal di ponsel; sim-frow nowrap adalah penyebab) */
+@media (max-width: 460px) {
+  .about-grid > * {
+    min-width: 0;
+  }
+  .sim-wrap {
+    width: 100%;
+  }
+  .sim-frow {
+    white-space: normal;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .sim-frow span {
+    min-width: 0;
+  }
+  .sim-contact-row {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   HIGHLIGHTS (v37) — “PENERBANGAN MALAM / NIGHT FLIGHT” — pesawat men-towing
+   banner FOTO HIDUP melintasi langit malam. Banner digeser translateX oleh
+   scroll (pola v36 — bebas bug, tanpa zoom/transform-origin). Bingkai
+   polaroid putih menggantung di tali tow (jemuran); foto grayscale →
+   BERWARNA saat masuk zona sorot / hover (“foto hidup”). Langit: bintang 2
+   lapis + bulan sabit + awan garis. Akhir: panel landing lalu memudar ke
+   PUTIH (fajar) → sambung halaman let's make yang putih. Tegas B/W.
+   ========================================================================== */
+.hl-sec {
+  --fl-rope: clamp(46px, 7svh, 74px);
+  --fl-hook: clamp(38px, 6svh, 60px);
+  --fl-pw: clamp(84px, 10.5vw, 168px);
+  height: 660svh;
+  position: relative;
+}
+.hl-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #121212;
+}
+.hl-head {
+  padding-top: clamp(26px, 4.2svh, 54px);
+  padding-bottom: 2px;
+  position: relative;
+  z-index: 10;
+}
+.hl-hint {
+  margin-top: 15px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+/* night flight MURNI hitam-putih: titik judul putih */
+.hl-sec .sec-title em {
+  color: #ffffff;
+}
+
+/* ---- langit: bintang parallax + bulan + awan ---- */
+.fl-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fl-stars {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  will-change: transform;
+}
+.fl-stars--a {
+  animation: flstars 150s linear infinite;
+}
+.fl-stars--b {
+  animation: flstars 240s linear infinite;
+  opacity: 0.75;
+}
+/* medan bintang diduplikasi 2x — loop geser kanan tanpa lompatan
+   (bintang jauh bergeser kanan perlahan = pesawat terbang ke kiri) */
+.fl-field {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.fl-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.fl-star--tw {
+  animation: fltw 2.6s steps(2, jump-none) infinite;
+}
+@keyframes flstars {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+@keyframes fltw {
+  50% { opacity: 0.14; }
+}
+.fl-moon {
+  position: absolute;
+  top: clamp(56px, 9.5svh, 96px);
+  right: clamp(26px, 6vw, 88px);
+  width: clamp(42px, 5vw, 72px);
+  height: auto;
+}
+.fl-cloud {
+  position: absolute;
+  width: clamp(88px, 12vw, 190px);
+}
+.fl-cloud--1 {
+  top: 15%;
+  left: 10%;
+  animation: flfloat 9s ease-in-out infinite alternate;
+}
+.fl-cloud--2 {
+  top: 56%;
+  right: 7%;
+  width: clamp(66px, 9vw, 148px);
+  animation: flfloat 11.5s ease-in-out infinite alternate-reverse;
+}
+@keyframes flfloat {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(7px); }
+}
+
+/* ---- koridor langit: jendela pandang + banner panjang ---- */
+.hl-walk {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.hl-wall {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(64px, 8vw, 150px);
+  width: max-content;
+  height: 100%;
+  box-sizing: border-box;
+  /* kail menggantung persis di garis tali tow */
+  padding: calc(var(--fl-rope) - var(--fl-hook) * 0.13) 30vw 0 24vw;
+  will-change: transform;
+  z-index: 2;
+}
+
+/* ---- panel masuk: tulisan di langit ---- */
+.fl-intro {
+  flex: none;
+  width: clamp(240px, 30vw, 430px);
+  margin-top: clamp(10px, 2.2svh, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.fl-intro-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  padding: 8px 12px;
+  rotate: -1.4deg;
+}
+.fl-intro-hand {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.08;
+  color: #ffffff;
+}
+.fl-intro-arrow {
+  display: inline-flex;
+  color: #ffffff;
+}
+
+/* ---- satu bingkai foto menggantung di tali ---- */
+.fl-item {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+/* kail + dua tali gantung */
+.fl-hook {
+  width: clamp(96px, 10vw, 132px);
+  height: var(--fl-hook);
+  overflow: visible;
+  flex: none;
+}
+.fl-hang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* goyang pelan — pivot di titik kail (transform-origin di atas elemen) */
+.fl-sway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% calc(var(--fl-hook) * -1);
+  animation: flsway 7s ease-in-out infinite alternate;
+}
+@keyframes flsway {
+  from { transform: rotate(-1.3deg); }
+  to { transform: rotate(1.3deg); }
+}
+
+/* bingkai polaroid putih (bawah tebal khas polaroid) */
+.fl-frame {
+  position: relative;
+  width: clamp(168px, 17.5vw, 258px);
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  padding: clamp(8px, 0.9vw, 12px);
+  padding-bottom: clamp(22px, 2.3vw, 32px);
+}
+.fl-art {
+  position: relative;
+  border: 2px solid #121212;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  background: #121212;
+}
+/* FOTO HIDUP: grayscale → berwarna saat disorot pesawat / di-hover */
+.fl-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.06);
+  transition: filter 0.7s ease;
+}
+.fl-item.is-on .fl-art img,
+.fl-art:hover img {
+  filter: grayscale(0) contrast(1);
+}
+.fl-doodle {
+  display: grid;
+  place-items: center;
+}
+/* stempel nomor log di bidang bawah polaroid */
+.fl-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(6px, 0.7vw, 10px);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #121212;
+}
+
+/* jendela browser mini putih — karya “this site” */
+.fl-window {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.fl-window-bar {
+  display: flex;
+  gap: 6px;
+}
+.fl-window-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #121212;
+}
+.fl-window-bar i:first-child {
+  background: #ffffff;
+}
+.fl-window-body {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(13px, 1.7vw, 19px);
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  padding: 9px 15px;
+  rotate: -2deg;
+  white-space: nowrap;
+}
+.fl-window-here {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* ---- plakat caption (log penerbangan) ---- */
+.fl-plaque {
+  margin-top: clamp(12px, 2svh, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  opacity: 0.4;
+  transition: opacity 0.55s ease;
+}
+.fl-item.is-on .fl-plaque {
+  opacity: 1;
+}
+.fl-pl-cap {
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  line-height: 1.05;
+  color: #ffffff;
+  text-align: center;
+}
+.fl-pl-note {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ---- panel landing ---- */
+.fl-end {
+  flex: none;
+  width: clamp(300px, 34vw, 520px);
+  margin-top: clamp(8px, 1.8svh, 26px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2svh, 20px);
+}
+.fl-end-hand {
+  font-family: var(--font-hand);
+  font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+  color: #ffffff;
+  text-align: center;
+}
+.fl-runway {
+  width: clamp(230px, 24vw, 360px);
+  height: auto;
+}
+.fl-end-note {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ---- pesawat pen-tow — parkir kiri, menarik tali ---- */
+.fl-plane {
+  position: absolute;
+  left: clamp(8px, 4.5vw, 64px);
+  /* ekor pesawat tepat di garis tali */
+  top: calc(var(--fl-rope) - var(--fl-pw) * 0.4133 * 0.62);
+  width: var(--fl-pw);
+  z-index: 6;
+  pointer-events: none;
+  will-change: transform;
+}
+.fl-plane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: flbob 2.6s ease-in-out infinite alternate;
+}
+@keyframes flbob {
+  from { transform: translateY(-2.5px); }
+  to { transform: translateY(2.5px); }
+}
+/* tali tow: dari ekor pesawat sampai tepi kanan layar */
+.fl-rope {
+  position: absolute;
+  top: calc(var(--fl-pw) * 0.4133 * 0.62 - 1px);
+  left: 92%;
+  width: 95vw;
+  height: 2px;
+  background: #ffffff;
+  opacity: 0.88;
+}
+/* baling-baling kartun — rotasi steps (tanpa blur) */
+.fl-prop {
+  animation: flprop 0.42s steps(8) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes flprop {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(180deg); }
+}
+/* lampu navigasi ekor — kedip steps */
+.fl-beacon {
+  animation: flblink 1.1s steps(2, jump-none) infinite;
+}
+@keyframes flblink {
+  50% { opacity: 0.12; }
+}
+
+/* ---- indikator log penerbangan ---- */
+.hl-dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 3.4svh, 30px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 30;
+}
+.hl-dots-label {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.62);
+}
+.hl-dots-row {
+  display: flex;
+  gap: 8px;
+}
+.hl-dots-row i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  transition: background 0.3s;
+}
+.hl-dots-row i.is-on {
+  background: #ffffff;
+}
+
+/* ---- fajar: memudar ke PUTIH → sambung let's make ---- */
+.hl-exitfade {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---- responsif ---- */
+@media (max-width: 700px) {
+  .hl-head {
+    padding-top: clamp(20px, 3.6svh, 36px);
+  }
+  .hl-wall {
+    gap: 54px;
+    padding: calc(var(--fl-rope) - var(--fl-hook) * 0.13) 26vw 0 30vw;
+  }
+  .fl-intro {
+    width: min(74vw, 320px);
+  }
+  .fl-intro-hand {
+    font-size: 1.7rem;
+  }
+  .fl-frame {
+    width: clamp(168px, 54vw, 250px);
+  }
+  .fl-hook {
+    width: 130px;
+  }
+  .fl-end {
+    width: min(82vw, 340px);
+  }
+  .fl-end-hand {
+    font-size: 1.5rem;
+  }
+  .fl-runway {
+    width: min(70vw, 280px);
+  }
+  .fl-moon {
+    top: clamp(48px, 8svh, 72px);
+    right: 18px;
+    width: 38px;
+  }
+  .hl-dots-label {
+    display: none;
+  }
+}
+
+/* ---- mode reduced: banner jadi tumpukan vertikal statis ---- */
+.hl-sec.is-reduced {
+  height: auto;
+  min-height: 100svh;
+}
+.hl-sec.is-reduced .hl-sticky {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+.hl-sec.is-reduced .hl-head {
+  position: relative;
+  opacity: 1;
+}
+.hl-sec.is-reduced .hl-walk {
+  overflow: visible;
+}
+.hl-sec.is-reduced .hl-wall {
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+  padding: 26px 18px 12px;
+}
+.hl-sec.is-reduced .fl-plane,
+.hl-sec.is-reduced .hl-dots {
+  display: none;
+}
+.hl-sec.is-reduced .fl-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.hl-sec.is-reduced .fl-item .fl-art img {
+  filter: none;
+}
+.hl-sec.is-reduced .fl-plaque {
+  opacity: 1;
+}
+.hl-sec.is-reduced .fl-sway {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-stars,
+  .fl-star--tw,
+  .fl-cloud,
+  .fl-plane-svg,
+  .fl-prop,
+  .fl-beacon,
+  .fl-sway {
+    animation: none !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   MAP ENDING (v26) — garis putih digambar oleh SCROLL.
+   v32: kini HALAMAN TERAKHIR situs — 860svh: garis full di 86%, ±120svh
+   halaman teks (tanpa gulir mati panjang); garis & teks TETAP terlihat.
+   ========================================================================== */
+.glow-end {
+  position: relative;
+  /* v32: 1000svh → 860svh — ekor 260svh yang tampak blank panjang
+     (bug pada gambar) dipangkas jadi ±120svh halaman teks */
+  height: 860svh;
+  background: var(--black);
+}
+.ge-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* v30: pembungkus untuk memudarkan garis+hint SEBELUM sticky dilepas */
+.ge-fade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.ge-svgwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.ge-hint {
+  position: absolute;
+  left: 50%;
+  top: 7svh;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  z-index: 3;
+}
+.ge-svg {
+  display: block;
+  flex: none;
+  width: min(96vw, 92svh);
+  height: auto;
+  max-height: 84svh;
+  margin-top: 6svh;
+  overflow: visible;
+  z-index: 1;
+}
+/* v28: RUTE ABU-ABU — terlihat penuh SEBELUM scroll; lalu diisi putih. */
+.ge-track {
+  fill: none;
+  stroke: #6e6e6e;
+  stroke-width: 5.8;
+  stroke-linecap: round;
+}
+/* garis utama putih — mengisi rute abu-abu mengikuti scroll */
+.ge-line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.16));
+}
+/* MATA PANAH di ujung garis (halaman ketiga) */
+.ge-arrow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.28));
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.5s, transform 0.5s var(--ease-out);
+}
+.ge-tip {
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ge-tip-halo {
+  fill: rgba(255, 255, 255, 0.12);
+}
+.ge-tip-dot {
+  fill: #ffffff;
+}
+/* teks penutup — v32: dipicu progres mentah (gerbang TXT_ON).
+   v43 (revisi user: "damn you really buat lebih besar dan lebih menarik
+   serta unik; pada kubik berikan jarak antara tulisan dan batas bawah"):
+   font naik min(11.6vw,13.4svh) → min(12.2vw,13.2svh) (clamp 52–204px);
+   band bawah 7svh → 13svh — baris kubik + catatan "see me now" berjarak
+   lega dari tepi bawah layar; band atas 28 → 24svh (ruang lebih untuk
+   teks yang membesar). */
+.ge-damn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24svh;
+  bottom: 13svh;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-style: italic;
+  color: #f5f3ee;
+  font-size: clamp(56px, min(12.6vw, 14.2svh), 210px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  text-align: center;
+  pointer-events: none;
+}
+/* v43: hanya span ANAK LANGSUNG (mask) yang jadi blok — span dalam
+   (pembungkus percikan bintang) tetap inline-block */
+.ge-damn > span {
+  display: block;
+}
+/* mask reveal — baris naik dari bawah, terpotong rapi (nol blur).
+   v43: mask kini motion.span (komposisi zigzag x di mask, y di baris);
+   padding bawah 0.16 → 0.22em — ekor italic font besar tak terpotong;
+   FLEX-SHRINK: 0 — saat konten lebih tinggi dari band, mask TIDAK
+   boleh menyusut (menyusut = garis coretan bawah teks terpotong). */
+.ge-mask {
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0 0.1em 0.22em;
+  margin: 0 -0.1em -0.22em;
+}
+/* v43: baris teks diganti nama .ge-line → .ge-row — aturan .ge-line
+   milik GARIS PETA (stroke putih 4.6 + filter drop-shadow) sebelumnya
+   JUGA kena span baris teks (kelas sama!) → stroke putihnya diwarisi
+   path bintang (terlihat putih) & teks ikut kena drop-shadow. Kini
+   baris teks murni — lihat MapEnding.jsx. */
+.ge-row {
+  display: block;
+  will-change: transform;
+}
+/* v43: PERCIKAN bintang tangan di ujung "Damn You" — pop meletus &
+   terus berputar pelan; CSS murni (animation), deterministik saat
+   mask naik — tidak bergantung propagasi variant framer */
+.ge-sparkw {
+  display: inline-block;
+  width: 0.36em;
+  margin-left: 0.1em;
+  vertical-align: 0.5em;
+  color: #ffd400;
+  animation: geSparkPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
+}
+@keyframes geSparkPop {
+  from {
+    transform: scale(0) rotate(-38deg);
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+.ge-spark {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: geSparkSpin 9s linear infinite;
+}
+@keyframes geSparkSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* v43: GARIS CORETAN kuning di bawah "Really Want" — menggambar dirinya
+   via stroke-dashoffset (pathLength=1), CSS murni, deterministik */
+.ge-under {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.05em;
+  color: #ffd400;
+}
+.ge-under path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: geUnderDraw 0.62s cubic-bezier(0.65, 0, 0.35, 1) 0.5s both;
+}
+@keyframes geUnderDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* panah ↓ kecil v40 DIHAPUS di v43 — mata panah PETA (diparkir di atas
+   teks, PARK 0.18) sudah menjadi penunjuk arahnya; dua panah = ganda. */
+/* baris tombol SEE ME NOW di bawah teks.
+   v43 (revisi "jarak antara tulisan dan batas bawah"): margin-top
+   dinaikkan clamp(26px, 5.4svh, 72px) + gap 16px — berjarak jelas dari
+   teks maupun tepi bawah (band .ge-damn kini bottom 13svh). */
+.ge-backrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(26px, 5.4svh, 72px);
+  pointer-events: auto;
+}
+.ge-back {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 7.2svh, 84px);
+  aspect-ratio: 1;
+  border: 2.6px solid #f5f3ee;
+  border-radius: 50%;
+  color: #f5f3ee;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.45s var(--ease-out);
+}
+.ge-back svg {
+  width: 44%;
+  height: auto;
+}
+.ge-back:hover {
+  background: #ffd400;
+  border-color: #ffd400;
+  color: #16140f;
+  transform: rotate(8deg) scale(1.07);
+}
+/* cincin putus-putus berputar pelan di sekeliling tombol — v42 ikut
+   membesar mengikuti tombol */
+.ge-back-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1.6px dashed rgba(245, 243, 238, 0.4);
+  animation: geSpin 16s linear infinite;
+  pointer-events: none;
+}
+.ge-back:hover .ge-back-ring {
+  border-color: rgba(255, 212, 0, 0.75);
+}
+@keyframes geSpin {
+  to { transform: rotate(360deg); }
+}
+.ge-back-note {
+  font-family: var(--font-mono);
+  /* v43: label "see me now" ikut membesar (12 → 13px) */
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(245, 243, 238, 0.82);
+}
+/* v41: tombol SEE ME NOW saat "3d office — sedang dibangun" tampil —
+   denyut halus (nol blur, murni warna tepi) */
+.ge-back.is-soon {
+  border-color: #ffd400;
+  color: #ffd400;
+  animation: geSoon 1.1s ease-in-out infinite;
+}
+@keyframes geSoon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+/* v42: layar PENDEK (≤700svh) — font dijepit lagi agar blok panah +
+   3 baris + tombol TETAP muat & tidak mepet tepi bawah.
+   v43: angka disesuaikan font yang membesar. */
+@media (max-height: 700px) {
+  .ge-damn {
+    font-size: clamp(44px, min(11.8vw, 12.8svh), 150px);
+  }
+  .ge-backrow {
+    margin-top: clamp(18px, 3.6svh, 40px);
+  }
+  .ge-sparkw {
+    vertical-align: 0.46em;
+  }
+}
+@media (max-width: 620px) {
+  .ge-damn {
+    font-size: clamp(32px, min(13vw, 10.4svh), 64px);
+    top: 26svh;
+    bottom: 11svh;
+  }
+  .ge-backrow {
+    margin-top: 24px;
+    gap: 11px;
+  }
+  .ge-back {
+    width: clamp(50px, 6.4svh, 66px);
+  }
+  .ge-back-ring {
+    inset: -10px;
+  }
+  .ge-back-note {
+    font-size: 11px;
+  }
+  .ge-sparkw {
+    width: 0.34em;
+    vertical-align: 0.46em;
+  }
+}
+
+/* ==========================================================================
+   LET'S MAKE SOMETHING (v41) — "THE BLUEPRINT" — REDESAIN TOTAL kontak.
+   Sebuah sketsa WIREFRAME website menggambar dirinya sendiri (garis demi
+   garis, digerakkan scroll), lalu KURSOR masuk → menekan tombol
+   "start a project" → tombol TERISI tinta hitam + badge centang → kursor
+   pergi → judul LET'S MAKE / SOMETHING naik dari balik mask → kontak +
+   footer naik → memudar ke HITAM (malam) → sambung peta akhir.
+   Latar PUTIH murni, tinta HITAM murni — nol gradasi, nol blur.
+   ========================================================================== */
+.lets-make {
+  position: relative;
+  /* v45 (revisi user: "sketsa animasi lebih lama"): landasan gulir
+     520svh → 660svh (+27%) — seluruh koreografi sketsa→judul→kontak
+     memakan gulir lebih panjang, terasa lebih pelan & menikmati */
+  height: 660svh;
+  background: #ffffff;
+  color: #121212;
+}
+.lm-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+}
+.lm-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* v43: kotak sketsa raksasa (±67svh) muat penuh di panggung; total
+     tinggi klaster dijaga KONSTAN oleh animasi dua-fase di LetsMake.jsx
+     — slot judul 0 → Hh berlawanan arah dengan lebar kotak.
+     v44 (kicker bab dihapus): padding atas/bawah DIRINGankan — finale
+     tanpa ruang kosong menggantung, judul besar mengisi panggung */
+  padding: clamp(84px, 11svh, 108px) 16px clamp(60px, 8svh, 84px);
+}
+
+/* v44: SPACER — pembagi ruang lega flex. flexA:flexB = 0.3:1 (≈23%:77%):
+   di finale judul naik mendekati stempel di atas (tanpa ruang kosong),
+   sementara jarak judul↔baris email jadi lega (77% ruang lega turun
+   ke antara keduanya). Menggantikan margin auto lama yang selalu
+   membagi ruang 50:50. */
+.lm-flex {
+  flex: 0 1 0%;
+  min-height: 0;
+}
+.lm-flexA {
+  flex: 0.3 1 0%;
+}
+.lm-flexB {
+  flex: 1 1 0%;
+}
+
+/* ---- stempel "shipped" (v42) — muncul setelah sketsa selesai,
+     menempati ruang atas yang dikosongkan sketsa. v44: naik ke atas
+     (dulu 100–128px) — nempel dekat judul finale, tanpa ruang kosong ---- */
+.lm-receipt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(64px, 8.5svh, 92px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(18, 18, 18, 0.62);
+  z-index: 6;
+  pointer-events: none;
+}
+.lm-receipt svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #121212;
+}
+
+/* ---- sketsa wireframe (bingkai browser yang menggambar dirinya) ----
+   v45 (revisi user: "kotak lebih besar"): cap melebar 108svh → 120svh
+   (94vw→96vw, 1400→1480px) — kotak kini ±75svh tinggi menyapu hampir
+   seluruh panggung. Saat judul naik, lebar tetap dianimasi mundur
+   selebar 1.6×Hh (tinggi klaster tetap konstan), lalu slotnya menutup
+   (0.72–0.80) — lihat LetsMake.jsx. */
+.lm-draft {
+  width: min(1480px, 96vw, 120svh);
+  /* v44: margin-top auto → 0: distribusi ruang lega kini lewat spacer
+     .lm-flexA/.lm-flexB (judul finale naik, jarak judul↔email lega) */
+  margin-top: 0;
+  margin-bottom: clamp(14px, 2.6svh, 30px);
+  flex: 0 0 auto;
+  will-change: transform, opacity;
+}
+.lm-draft-in {
+  display: block;
+}
+.lm-win {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* garis sketsa — hitam pekat, ujung bulat */
+.lmw-st {
+  stroke: #121212;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* elemen terisi tinta */
+.lmw-fill {
+  fill: #121212;
+}
+/* label tombol — mono kecil khas sketsa teknis (v42: 15→16px, sketsa
+   terbaca lebih tebal) */
+.lmw-txt {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  fill: #121212;
+}
+.lmw-txt--w {
+  fill: #ffffff;
+}
+.lmw-chk {
+  stroke: #ffffff;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* kursor — panah hitam dengan tepi putih agar terbaca di atas tinta */
+.lmw-cur path {
+  fill: #121212;
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+/* transform-box untuk scale elemen SVG relatif kotaknya sendiri */
+.tb {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.tb-l {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+/* v45: caption "fig. 01 — your next website" DIHAPUS (revisi user) —
+   diganti .lm-want (mode reduced): pertanyaan pembuka statis di atas
+   sketsa; mode normal memakai .lm-hint di bawah panggung */
+.lm-want {
+  margin: 0 0 clamp(12px, 1.8svh, 20px);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  color: rgba(18, 18, 18, 0.6);
+}
+
+/* ---- judul — naik dari balik mask setelah tombol diklik ----
+   v44 (revisi user: "lets make something LEBIH BESAR, tanpa space
+   kosong"): clamp 32–112px → 42–152px, dijepit 15.5svh (dulu 12svh);
+   margin-bottom:auto dihapus (spacer .lm-flexB kini mengatur jarak
+   judul↔email); saat finale sketsa kolaps → judul MELEBAR (scale
+   1 → 1.08, origin tengah) — momen puncak */
+.lm-headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.2svh, 16px);
+  font-family: var(--font-display);
+  font-size: min(clamp(42px, 9.4vw, 152px), 15.5svh);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  color: #121212;
+  text-align: center;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* v43: pembungkus baris judul — tinggi alami diukur dari sini
+   (kebal animasi tinggi slot di .lm-headline) */
+.lm-head-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.2svh, 16px);
+}
+.lm-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.14em;
+  margin: 0 -0.08em -0.14em;
+}
+.lm-h {
+  display: block;
+  will-change: transform;
+}
+
+/* ---- hint pembuka — v45: pertanyaan "want to collaborate?" ----
+   (revisi user: hapus "fig. 01" & "gulir pelan", ganti pertanyaan ini).
+   Ditulis persis apa adanya (bukan uppercase) — pertanyaan personal,
+   bukan label teknis; sedikit lebih besar dari hint lama */
+.lm-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8svh;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.2em;
+  color: rgba(18, 18, 18, 0.62);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ---- kontak + footer (v42) — SLOT IN-FLOW di dasar panggung: tinggi
+   dianimasi 0 → terukur (style.height), isi naik + memudar masuk.
+   Karena in-flow, MUSTAHIL menimpa judul — margin auto di .lm-headline
+   memisahkan. Semua isi DIBESARKAN (revisi "buat lebih besar"). ---- */
+.lm-contact {
+  align-self: stretch;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.6svh, 26px);
+  padding: 0 16px;
+  will-change: transform, opacity;
+}
+.lm-contact-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.6svh, 26px);
+}
+.lm-mailrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.4vw, 26px);
+}
+.lm-mail {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(17px, 3vw, 31px);
+  letter-spacing: 0.02em;
+  color: #121212;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 3px;
+  transition: border-color 0.25s;
+}
+.lm-mail:hover {
+  border-color: #121212;
+}
+.lm-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(11px, 1.3vw, 13.5px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #121212;
+  padding: 14px 26px;
+  border: 2px solid #121212;
+  border-radius: 999px;
+  background: transparent;
+  transition: background 0.25s, color 0.25s, transform 0.25s var(--ease-out);
+}
+.lm-copy:hover {
+  background: #121212;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.lm-copy svg {
+  width: 14px;
+  height: 14px;
+}
+.lm-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.lm-links > span {
+  color: rgba(18, 18, 18, 0.45);
+}
+.lm-links a {
+  color: rgba(18, 18, 18, 0.82);
+  border-bottom: 1.5px solid transparent;
+  padding-bottom: 3px;
+  transition: color 0.25s, border-color 0.25s;
+}
+.lm-links a:hover {
+  color: #121212;
+  border-color: #121212;
+}
+.lm-foot {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(18, 18, 18, 0.7);
+  line-height: 1.7;
+}
+
+/* ---- malam turun: memudar ke HITAM → sambung peta akhir ---- */
+.lm-nightfade {
+  position: absolute;
+  inset: 0;
+  background: #121212;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* ---- mode reduced: sketsa statis tergambar penuh, semua terbaca ---- */
+.lets-make.is-reduced {
+  height: auto;
+  min-height: 100svh;
+}
+.lets-make.is-reduced .lm-sticky {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+.lets-make.is-reduced .lm-stage {
+  position: relative;
+  min-height: 100svh;
+  padding: 96px 16px 72px;
+}
+.lets-make.is-reduced .lm-draft {
+  margin-top: 0;
+  /* v45: sketsa statis ikut membesar (mode reduced tanpa animasi) */
+  width: min(960px, 94vw);
+}
+.lets-make.is-reduced .lm-headline {
+  margin-bottom: 0;
+}
+.lets-make.is-reduced .lm-receipt {
+  position: static;
+  display: flex;
+  margin-bottom: 18px;
+}
+.lets-make.is-reduced .lm-contact {
+  margin-top: 44px;
+}
+
+/* ---- responsif ---- */
+@media (max-width: 620px) {
+  /* v45: kotak sketsa ikut MEMBESAR di ponsel — selama lebar layar
+     yang jadi batas, bukan tinggi */
+  .lm-draft {
+    width: min(600px, 94vw);
+    margin-bottom: 12px;
+  }
+  .lm-stage {
+    padding: 80px 14px 64px;
+  }
+  /* v44: judul jauh lebih besar di ponsel */
+  .lm-headline {
+    font-size: clamp(38px, 13.5vw, 62px);
+  }
+  .lm-receipt {
+    top: 70px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  .lm-hint {
+    bottom: 7svh;
+    font-size: 10px;
+    padding: 0 12px;
+  }
+  .lm-contact-in {
+    gap: 12px;
+  }
+  .lm-mail {
+    font-size: clamp(15px, 4.4vw, 21px);
+  }
+  .lm-copy {
+    padding: 11px 20px;
+  }
+  .lm-links {
+    gap: 12px;
+    font-size: 11.5px;
+  }
+  .lm-links > span {
+    display: none;
+  }
+  .lm-foot {
+    font-size: 10px;
+  }
+}
+
+
+/* ==========================================================================
+   RESPONSIF
+   ========================================================================== */
+@media (max-width: 860px) {
+  .island-links {
+    display: none;
+  }
+  .island-burger {
+    display: flex;
+  }
+  .island-sep {
+    display: none;
+  }
+  .island-gh {
+    display: none;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .stop,
+  .stop--right {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 0 44px;
+  }
+  .stop .stop-node,
+  .stop--right .stop-node {
+    left: 3px;
+    right: auto;
+  }
+  .stop-story,
+  .stop--right .stop-story {
+    min-height: 120px;
+  }
+  .hero-mascot {
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-meta {
+    font-size: 9.5px;
+    gap: 8px;
+  }
+  .hero-meta-school,
+  .hero-meta-sep-school {
+    display: none;
+  }
+  .hero-mascot {
+    width: 74px;
+    bottom: 84px;
+    right: 12px;
+  }
+  .hero-type {
+    min-width: 88vw;
+    font-size: 12.5px;
+  }
+  .sim-main {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sim-frow {
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .sim-sign {
+    font-size: 0.85rem;
+  }
+  .sim-foot {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .sim-contacts {
+    white-space: normal;
+    overflow: visible;
+  }
+  .sim-shell {
+    display: none;
+  }
+  .snake-pad {
+    display: grid;
+  }
+  .terminal-body {
+    height: 250px;
+    font-size: 12px;
+  }
+  .pdeta-nav {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .pdeta-navbtn,
+  .pdeta-navbtn--next {
+    align-items: center;
+    text-align: center;
+  }
+  .ad-txt {
+    font-size: 18px;
+  }
+  .aq-underline {
+    width: 78%;
+  }
+}
+
+@media (hover: none) {
+  .stk-mockwrap {
+    transform: none;
+  }
+}

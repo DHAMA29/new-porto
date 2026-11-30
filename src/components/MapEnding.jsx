@@ -87,14 +87,11 @@ const CAM_MAX = outerY(END.y) - Math.round(WIN_H * PARK)
 const TXT_ON = 0.88  // teks muncul: garis sudah full & mata panah tampak
 const TXT_OFF = 0.86 // teks hilang HANYA jika digulir balik sejauh ini
 
-/* v41: catatan sementara "3d office — sedang dibangun" (ms) */
-const SOON_MS = 2600
-
 /* v43: komposisi ZIGZAG — tiap baris digeser horizontal (kiri-tengah-kanan)
    supaya blok teks terbaca sebagai poster editorial, bukan tumpukan rata */
 const OFFX = ['-4vw', '3.6vw', '0vw']
 
-export default function MapEnding() {
+export default function MapEnding({ onOpenOffice }) {
   const secRef = useRef(null)
   const svgRef = useRef(null)
   const pathRef = useRef(null)
@@ -106,9 +103,6 @@ export default function MapEnding() {
 
   /* teks muncul setelah garis full — dipicu progres MENTAH (v32) */
   const [lineDone, setLineDone] = useState(false)
-  /* v41: catatan "sedang dibangun" pada tombol see me now */
-  const [soon, setSoon] = useState(false)
-  const soonTimer = useRef(null)
 
   const { scrollYProgress } = useScroll({ target: secRef, offset: ['start start', 'end end'] })
   /* v32: garis selesai diisi di 86% scroll — 14% sisanya (±120svh) =
@@ -189,15 +183,15 @@ export default function MapEnding() {
     }
   }, [draw, cam, scrollYProgress])
 
-  /* ---- v41: tombol SEE ME NOW — kelak menuju halaman "lihat saya
-     sekarang" (3D office). Selama 3D office masih dibangun, klik hanya
-     menampilkan catatan singkat — tanpa navigasi bohong. ---- */
+  /* ---- v46: tombol SEE ME NOW — kini BENAR-BENAR membuka kantor AI
+     3D (kantor-ai-3d v9, diport ke portfolio) sebagai overlay layar
+     penuh: kamera sinematik, tim AI dhama/claude/z.ai/chatgpt yang
+     hidup, robot OB, kucing mochi, sudut PS5, rapat & presentasi TV,
+     mode siang/malam. Chunk 3D di-load LAZY — berat situs utama tidak
+     berubah sampai tombol ini diklik. ---- */
   const seeMeNow = () => {
-    setSoon(true)
-    clearTimeout(soonTimer.current)
-    soonTimer.current = setTimeout(() => setSoon(false), SOON_MS)
+    if (onOpenOffice) onOpenOffice()
   }
-  useEffect(() => () => clearTimeout(soonTimer.current), [])
 
   return (
     <section className="glow-end sec--dark" id="end" ref={secRef}>
@@ -310,11 +304,9 @@ export default function MapEnding() {
                 </motion.span>
               ))}
 
-              {/* v42: tombol SEE ME NOW — ikon kubus 3D; kelak mengarah
-                  ke halaman "lihat saya sekarang" (3D office — masih
-                  dalam proses pembuatan). Sementara: klik → catatan
-                  "sedang dibangun".
-                  v42 FIX TOMBOL TIDAK DI TENGAH: ini kini <motion.div>
+              {/* v46: tombol SEE ME NOW — kini MEMBUKA overlay kantor
+                  AI 3D (OfficeOverlay, lazy). Ikon kubus dipertahankan.
+                  v42 FIX TOMBOL TIDAK DI TENGAH: ini <motion.div>
                   (dulu <motion.span> — kena aturan ".ge-damn span {
                   display:block }" yang MENIMPA display:flex-nya, sehingga
                   tombol kubus selama ini rata-kiri di barisnya). */}
@@ -332,9 +324,9 @@ export default function MapEnding() {
               >
                 <button
                   type="button"
-                  className={'ge-back' + (soon ? ' is-soon' : '')}
+                  className="ge-back"
                   onClick={seeMeNow}
-                  aria-label="Lihat saya sekarang — 3d office (sedang dibangun)"
+                  aria-label="Lihat saya sekarang — buka 3d office"
                   title="lihat saya sekarang — 3d office"
                 >
                   <span className="ge-back-ring" aria-hidden="true" />
@@ -345,7 +337,7 @@ export default function MapEnding() {
                   </svg>
                 </button>
                 <span className="ge-back-note" aria-live="polite">
-                  {soon ? '3d office — sedang dibangun' : 'see me now'}
+                  see me now
                 </span>
               </motion.div>
             </motion.div>
