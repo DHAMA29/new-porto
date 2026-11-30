@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 /* v41 PERF:
    - target es2020: transpilasi lebih tipis (optional chaining dkk. native)
@@ -16,35 +16,38 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   css: {
-    postcss: { plugins: [] }
+    postcss: { plugins: [] },
   },
   build: {
-    target: 'es2020',
+    target: "es2020",
     assetsInlineLimit: 8192,
     modulePreload: { polyfill: false },
-    minify: 'terser',
+    minify: "terser",
     terserOptions: {
       compress: {
         passes: 2,
         drop_console: true,
-        drop_debugger: true
+        drop_debugger: true,
       },
-      format: { comments: false }
+      format: { comments: false },
     },
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('/node_modules/react/') || id.includes('/node_modules/react-dom/')) {
-            return 'react-vendor'
+          if (
+            id.includes("/node_modules/react/") ||
+            id.includes("/node_modules/react-dom/")
+          ) {
+            return "react-vendor";
           }
-          if (id.includes('/node_modules/framer-motion/')) {
-            return 'motion-vendor'
+          if (id.includes("/node_modules/framer-motion/")) {
+            return "motion-vendor";
           }
-          if (id.includes('/node_modules/lenis/')) {
-            return 'lenis-vendor'
+          if (id.includes("/node_modules/lenis/")) {
+            return "lenis-vendor";
           }
-        }
-      }
-    }
-  }
-})
+        },
+      },
+    },
+  },
+});
