@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-dhama29",
+  "private": true,
+  "version": "45.0.0",
+  "description": "Dhama Shidqi Putra — interactive portfolio. v45: kontak dibuka pertanyaan 'want to collaborate?' (fig.01 & gulir pelan dihapus), kotak sketsa lebih besar (120svh), animasi sketsa lebih smooth & lama (660svh, pegas lembut, goresan ber-ease-out), chip skill MIND memakai LOGO RESMI bahasa/teknologi (Python dua-warna, Dart, JS, Flutter, HTML/CSS, PHP/Laravel, Git/GitHub, MikroTik). Latar tetap ketat putih/hitam",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "framer-motion": "^11.11.17",
+    "lenis": "^1.1.17",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
